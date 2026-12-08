@@ -1,0 +1,541 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jessica Akpaki Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky bilingual nav, left-aligned sections on a 960px column, hero with a stack of greetings in her languages */
+:root{
+  --bg:#F6F7F4; --surface:#FFFFFF; --fg:#15231F; --muted:#55635E; --line:#D9DFDA;
+  --accent:#0E6B5C; --accent-ink:#FFFFFF; --warm:#E8A317;
+  --todo-bg:#FFF4D6; --todo-fg:#6B4A00; --todo-line:#E8A317;
+  --display:'Bricolage Grotesque','Inter',system-ui,sans-serif;
+  --text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1816; --surface:#16231F; --fg:#EAF1EE; --muted:#9DB0A9; --line:#2A3B36;
+  --accent:#4FC3AE; --accent-ink:#0B1512; --warm:#F0B94A;
+  --todo-bg:#3A2E0F; --todo-fg:#F3D58A; --todo-line:#B98410; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1816; --surface:#16231F; --fg:#EAF1EE; --muted:#9DB0A9; --line:#2A3B36;
+  --accent:#4FC3AE; --accent-ink:#0B1512; --warm:#F0B94A;
+  --todo-bg:#3A2E0F; --todo-fg:#F3D58A; --todo-line:#B98410; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--text);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* language switch: French is the base, English shown when data-l="en" */
+:root[data-l="en"] .fr{display:none}
+:root:not([data-l="en"]) .en{display:none}
+
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;white-space:nowrap;color:var(--fg);text-decoration:none}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.links a:hover{color:var(--fg);background:var(--surface)}
+.lang{font:600 .85rem var(--text);border:1.5px solid var(--accent);color:var(--accent);background:transparent;border-radius:6px;padding:6px 12px;cursor:pointer;min-width:48px}
+.lang:hover{background:var(--accent);color:var(--accent-ink)}
+
+.todo{background:var(--todo-bg);color:var(--todo-fg);border:1px dashed var(--todo-line);border-radius:4px;padding:1px 6px;font-size:.92em}
+
+.hero{padding-block:56px 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);margin:12px 0 10px;letter-spacing:-.02em}
+.tagline{font:600 clamp(1.15rem,2.6vw,1.45rem)/1.3 var(--display);color:var(--accent);margin-bottom:14px}
+.lead{font-size:1.08rem;max-width:44ch}
+.status{margin-top:22px;display:inline-block;border-left:4px solid var(--warm);padding:6px 0 6px 14px;max-width:46ch}
+.status b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.88rem}
+.chips li small{color:var(--muted)}
+.hello{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.hello li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:6px 0}
+.hello li span:first-child{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,4.4vw,2.5rem);letter-spacing:-.01em}
+.hello li span:last-child{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.hello li:last-child span:first-child{color:var(--accent)}
+
+section.s{padding-block:48px;border-top:1px solid var(--line)}
+.s h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:8px}
+.sub{font:600 1.15rem var(--display);margin-bottom:14px;max-width:46ch}
+.intro{color:var(--muted);max-width:62ch;margin-bottom:28px}
+.story{max-width:64ch;font-size:1.06rem}
+.story p+p{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.card h3{font-size:1.2rem;margin-bottom:4px}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.lbl{display:block;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.card ul,.story ul{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.res{border-left:4px solid var(--warm);padding:4px 0 4px 12px;margin-top:14px;font-weight:500}
+.skills{margin-top:14px;color:var(--muted);font-size:.92rem}
+.skills b{color:var(--fg)}
+
+.tl{list-style:none;margin:0 0 0 6px;padding:0;border-left:2px solid var(--accent);display:grid;gap:26px}
+.tl li{position:relative;padding-left:22px;min-width:0;max-width:66ch}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl .yr{font:600 .85rem var(--text);color:var(--accent);letter-spacing:.06em}
+.tl h3{font-size:1.2rem;margin:2px 0}
+.tl .meta{margin-bottom:6px}
+
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.q{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 28px;list-style:none}
+.q li{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:6px 16px;font-weight:600}
+.focus{max-width:64ch}
+.focus ul{margin:10px 0 14px;padding-left:1.1em;display:grid;gap:5px}
+.focus p+p{margin-top:12px}
+
+.contact dl{margin:0;display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr);gap:10px 16px}
+.contact dt{color:var(--muted);font-size:.9rem}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.closing{font:600 1.3rem var(--display);color:var(--accent);margin-top:28px}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:760px){
+  .hero{padding-block:36px 24px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .brand span.long{display:none}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+section[id]{scroll-margin-top:64px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+.gal figure{margin:0;min-width:0}
+.gal .ph{aspect-ratio:4/3;max-width:100%;border:2px dashed var(--todo-line);background:var(--todo-bg);color:var(--todo-fg);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:.92rem}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.gal figcaption{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.gal figcaption b{display:block;color:var(--fg);font-weight:600}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">J. Akpaki<span class="long"> · Portfolio</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about"><span class="fr">Qui suis-je</span><span class="en">About me</span></a>
+      <a href="#parcours"><span class="fr">Parcours</span><span class="en">Journey</span></a>
+      <a href="#experiences"><span class="fr">Expériences</span><span class="en">Experience</span></a>
+      <a href="#engagements"><span class="fr">Engagements</span><span class="en">Volunteering</span></a>
+      <a href="#competences"><span class="fr">Compétences</span><span class="en">Skills</span></a>
+      <a href="#realisations"><span class="fr">Réalisations</span><span class="en">Achievements</span></a>
+      <a href="#galerie"><span class="fr">Galerie</span><span class="en">Gallery</span></a>
+      <a href="#personnalite"><span class="fr">Personnalité</span><span class="en">Profile</span></a>
+      <a href="#projet"><span class="fr">Projet</span><span class="en">Goals</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language to English">EN</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="fr">Bienvenue · ePortfolio professionnel</span><span class="en">Welcome · Professional ePortfolio</span></div>
+      <h1>Jessica Akpaki</h1>
+      <p class="tagline"><span class="fr">Au-delà des langues, créer des connexions.</span><span class="en">Beyond Languages, Building Connections.</span></p>
+      <p class="lead"><span class="fr">Étudiante en Master 2 Langues Étrangères Appliquées – Internationalisation des entreprises, je construis mon parcours autour des échanges internationaux, de la communication interculturelle et des relations humaines.</span><span class="en">I am pursuing a Master's degree in Applied Foreign Languages, specialising in Business Internationalisation. My journey focuses on international exchanges, intercultural communication and human relationships.</span></p>
+      <div class="status">
+        <b><span class="fr">Je recherche</span><span class="en">I am looking for</span></b>
+        <span class="fr">Un stage de 6 mois à partir de janvier 2027, en gestion de projet et opérations internationales.</span>
+        <span class="en">A 6-month internship starting January 2027 in project management and international operations.</span>
+      </div>
+      <ul class="chips" aria-label="Langues">
+        <li>Français <small><span class="fr">natif</span><span class="en">native</span></small></li>
+        <li>Éwé <small><span class="fr">natif</span><span class="en">native</span></small></li>
+        <li>English <small><span class="fr">intermédiaire</span><span class="en">intermediate</span></small></li>
+        <li>Deutsch <small><span class="fr">bases</span><span class="en">basic</span></small></li>
+      </ul>
+    </div>
+    <ul class="hello" aria-label="Bienvenue en quatre langues">
+      <li><span>Bienvenue</span><span>Français</span></li>
+      <li><span>Welcome</span><span>English</span></li>
+      <li><span>Willkommen</span><span>Deutsch</span></li>
+      <li><span>Woezɔ</span><span>Éwé</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="welcome">
+  <div class="wrap">
+    <div class="story">
+      <div class="fr">
+        <p>À travers mes expériences dans le tourisme, l'animation commerciale, l'hôtellerie et la restauration, j'ai développé une capacité d'adaptation, un sens du service et une expérience du contact avec des publics variés.</p>
+        <p>Je souhaite aujourd'hui mettre ces acquis au service de projets dans un environnement international et multiculturel.</p>
+      </div>
+      <div class="en">
+        <p>Through my experiences in tourism, sales promotion, hospitality and catering, I have developed adaptability, customer service skills and the ability to work with diverse audiences.</p>
+        <p>I am now looking forward to applying these skills to projects within an international and multicultural environment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="about">
+  <div class="wrap">
+    <h2><span class="fr">Qui suis-je ?</span><span class="en">About me</span></h2>
+    <p class="sub"><span class="fr">Un parcours construit autour de la découverte et des échanges</span><span class="en">A journey built on discovery and exchange</span></p>
+    <div class="story">
+      <div class="fr">
+        <p>Originaire de Lomé, au Togo, mon parcours est marqué par la découverte de nouveaux environnements, l'apprentissage et l'ouverture aux autres.</p>
+        <p>Mon intérêt initial pour des domaines pratiques et créatifs m'a progressivement amenée à explorer de nouvelles perspectives académiques et professionnelles. C'est ainsi que je me suis orientée vers les Langues Étrangères Appliquées, une formation qui me permet de réunir mon intérêt pour les langues, les cultures et le monde de l'entreprise.</p>
+        <p>Au fil de mes études et de mes expériences professionnelles, j'ai découvert l'importance de la communication, de l'adaptabilité et de la compréhension des besoins des autres.</p>
+        <p>J'apprécie particulièrement les environnements dans lesquels les échanges humains, la diversité culturelle et le travail en équipe occupent une place importante.</p>
+        <p>Aujourd'hui, je souhaite poursuivre cette évolution en développant mes compétences dans les domaines du commerce international, de la relation client et de la gestion de projets.</p>
+      </div>
+      <div class="en">
+        <p>Originally from Lomé, Togo, my journey has been shaped by discovering new environments, learning and connecting with people from different backgrounds.</p>
+        <p>My initial interest in practical and creative fields gradually led me to explore new academic and professional opportunities. This is how I chose Applied Foreign Languages, a degree that brings together my interest in languages, cultures and the business world.</p>
+        <p>Throughout my studies and professional experiences, I have learned the importance of communication, adaptability and understanding people's needs.</p>
+        <p>I particularly enjoy environments where human interaction, cultural diversity and teamwork play an important role.</p>
+        <p>Today, I aim to continue developing my skills in international business, customer relations and project management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="parcours">
+  <div class="wrap">
+    <h2><span class="fr">Mon parcours académique</span><span class="en">My academic journey</span></h2>
+    <p class="intro"><span class="fr">Du Togo à Paris, puis au Mans : cinq étapes vers le monde de l'entreprise internationale.</span><span class="en">From Togo to Paris and Le Mans: five steps towards the international business world.</span></p>
+    <ol class="tl">
+      <li>
+        <div class="yr">2020</div>
+        <h3><span class="fr">Baccalauréat II</span><span class="en">Baccalaureate</span></h3>
+        <div class="meta">Togo</div>
+        <p><span class="fr">Obtention de mon baccalauréat, marquant la fin de mes études secondaires et le début de ma réflexion sur mon orientation.</span><span class="en">Completion of my secondary education, marking the beginning of my reflection on future academic and career opportunities.</span></p>
+      </li>
+      <li>
+        <div class="yr"><span class="fr">Après le baccalauréat</span><span class="en">After the baccalaureate</span></div>
+        <h3><span class="fr">Premières formations</span><span class="en">Initial training</span></h3>
+        <div class="meta">Togo</div>
+        <p><span class="fr">Découverte de domaines pratiques et créatifs à travers des formations courtes en décoration et en cuisine. Ces premières expériences m'ont permis d'explorer différents centres d'intérêt avant de faire évoluer mon projet d'études.</span><span class="en">I explored practical and creative fields through short courses in decoration and cooking before gradually developing a new academic direction.</span></p>
+      </li>
+      <li>
+        <div class="yr">2023 – 2025</div>
+        <h3><span class="fr">Licence Langues Étrangères Appliquées</span><span class="en">Bachelor's Degree in Applied Foreign Languages</span></h3>
+        <div class="meta">Université Paris Cité · France</div>
+        <p><span class="fr">Parcours Anglais – Allemand, option Biens culturels. Cette formation m'a permis de développer mes connaissances linguistiques, ma compréhension des cultures étrangères et mes capacités de communication dans un contexte interculturel.</span><span class="en">English and German, with a specialisation in Cultural Heritage. This programme allowed me to strengthen my language skills and develop my understanding of foreign cultures and intercultural communication.</span></p>
+      </li>
+      <li>
+        <div class="yr">2025 – 2026</div>
+        <h3><span class="fr">Master 1 LEA</span><span class="en">First year of Master's Degree</span></h3>
+        <div class="meta"><span class="fr">Internationalisation des entreprises · Le Mans</span><span class="en">International Business · Le Mans</span></div>
+        <p><span class="fr">Une étape importante dans mon parcours, avec une orientation plus marquée vers le monde de l'entreprise. J'ai approfondi plusieurs domaines : négociation commerciale, management, communication interculturelle, droit, douanes et responsabilité sociétale des entreprises.</span><span class="en">An important step towards the business world, with courses covering business negotiation, management, intercultural communication, business law, customs procedures and corporate social responsibility.</span></p>
+      </li>
+      <li>
+        <div class="yr">2026 – 2027</div>
+        <h3><span class="fr">Master 2 LEA</span><span class="en">Second year of Master's Degree</span></h3>
+        <div class="meta"><span class="fr">Internationalisation des entreprises · Le Mans</span><span class="en">International Business · Le Mans</span></div>
+        <p><span class="fr">Je poursuis actuellement ma spécialisation en développant mes connaissances en commerce international et en environnement professionnel multiculturel, tout en préparant mon insertion professionnelle.</span><span class="en">I am currently deepening my knowledge of international business and multicultural professional environments while preparing for my professional career.</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="s" id="experiences">
+  <div class="wrap">
+    <h2><span class="fr">Mes expériences professionnelles</span><span class="en">Professional experience</span></h2>
+    <p class="sub"><span class="fr">Des expériences variées, des compétences complémentaires</span><span class="en">Varied experiences, complementary skills</span></p>
+    <div class="grid" id="jobs"></div>
+    <div class="story" style="margin-top:36px">
+      <h3 style="margin-bottom:12px"><span class="fr">Ce que j'en retiens</span><span class="en">What I have learned from my experiences</span></h3>
+      <p><span class="en">My professional experiences have allowed me to discover different industries and work in a variety of environments. From tourism and sales promotion to hospitality and catering, each experience has helped me develop complementary skills. I have learned to adapt to different audiences, work as part of a team, manage priorities and maintain high service standards. Combined with my academic background, these experiences form the foundation of my professional ambitions in an international environment.</span><span class="fr">Mes expériences m'ont permis de découvrir différents secteurs et de travailler dans des environnements variés. Du tourisme à l'animation commerciale, de l'hôtellerie à la restauration, chacune m'a apporté des compétences complémentaires. J'ai appris à m'adapter à des publics différents, à travailler en équipe, à gérer les priorités et à maintenir un niveau de service élevé. Associées à ma formation, ces expériences forment la base de mes ambitions professionnelles dans un environnement international.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="engagements">
+  <div class="wrap">
+    <h2><span class="fr">Mes engagements bénévoles</span><span class="en">My volunteering</span></h2>
+    <p class="intro"><span class="fr">Au-delà de mes études et de mes emplois, je m'engage auprès de deux associations.</span><span class="en">Alongside my studies and jobs, I volunteer with two organisations.</span></p>
+    <div class="grid">
+      <article class="card">
+        <h3>Emmaüs</h3>
+        <div class="meta"><span class="fr">Bénévole</span><span class="en">Volunteer</span></div>
+        <div class="fr"><ul><li>Accueil des personnes.</li><li>Tri des vêtements.</li></ul></div>
+        <div class="en"><ul><li>Welcoming visitors.</li><li>Sorting clothes.</li></ul></div>
+      </article>
+      <article class="card">
+        <h3>Cop1</h3>
+        <div class="meta"><span class="fr">Bénévole</span><span class="en">Volunteer</span></div>
+        <div class="fr"><ul><li>Distribution alimentaire aux personnes dans le besoin.</li></ul></div>
+        <div class="en"><ul><li>Food distribution to people in need.</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="competences">
+  <div class="wrap">
+    <h2><span class="fr">Mes compétences</span><span class="en">My skills</span></h2>
+    <div class="cols3" style="margin-top:24px">
+      <article class="card">
+        <h3><span class="fr">Compétences professionnelles</span><span class="en">Professional skills</span></h3>
+        <div class="fr"><ul style="margin-top:12px"><li>Relation client et accueil.</li><li>Communication interculturelle.</li><li>Animation commerciale.</li><li>Connaissances en commerce international.</li><li>Communication en langues étrangères.</li></ul></div>
+        <div class="en"><ul style="margin-top:12px"><li>Customer service and assistance.</li><li>Intercultural communication.</li><li>Sales promotion.</li><li>Knowledge of international business.</li><li>Foreign language communication.</li></ul></div>
+      </article>
+      <article class="card">
+        <h3><span class="fr">Compétences relationnelles</span><span class="en">Interpersonal skills</span></h3>
+        <div class="fr"><ul style="margin-top:12px"><li>Adaptabilité et polyvalence.</li><li>Écoute et sens du service.</li><li>Travail en équipe.</li><li>Communication.</li><li>Sens des responsabilités.</li></ul></div>
+        <div class="en"><ul style="margin-top:12px"><li>Adaptability and versatility.</li><li>Active listening.</li><li>Teamwork.</li><li>Communication.</li><li>Sense of responsibility.</li></ul></div>
+      </article>
+      <article class="card">
+        <h3><span class="fr">Compétences transversales</span><span class="en">Transferable skills</span></h3>
+        <div class="fr"><ul style="margin-top:12px"><li>Organisation et gestion des priorités.</li><li>Autonomie.</li><li>Réactivité.</li><li>Résolution de problèmes.</li><li>Capacité d'apprentissage.</li></ul></div>
+        <div class="en"><ul style="margin-top:12px"><li>Organisation and prioritisation.</li><li>Autonomy.</li><li>Responsiveness.</li><li>Problem-solving.</li><li>Ability to learn.</li></ul></div>
+      </article>
+    </div>
+    <div class="cols3" style="margin-top:16px">
+      <article class="card">
+        <h3><span class="fr">Langues</span><span class="en">Languages</span></h3>
+        <ul style="margin-top:12px">
+          <li><span class="fr">Français : natif</span><span class="en">French: native</span></li>
+          <li><span class="fr">Éwé : natif</span><span class="en">Ewe: native</span></li>
+          <li><span class="fr">Anglais : intermédiaire</span><span class="en">English: intermediate</span></li>
+          <li><span class="fr">Allemand : bases</span><span class="en">German: basic</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3><span class="fr">Outils numériques</span><span class="en">Digital tools</span></h3>
+        <ul style="margin-top:12px"><li>Microsoft Word</li><li>Microsoft Excel</li><li>Microsoft PowerPoint</li><li>Canva</li><li><span class="fr">Instagram et LinkedIn</span><span class="en">Instagram and LinkedIn</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="realisations">
+  <div class="wrap">
+    <h2><span class="fr">Mes réalisations</span><span class="en">My achievements</span></h2>
+    <p class="sub"><span class="fr">Démontrer plutôt qu'affirmer</span><span class="en">Show rather than tell</span></p>
+    <div class="grid wide">
+
+      <article class="card">
+        <h3><span class="fr">Accueillir et accompagner un public international</span><span class="en">Welcoming and assisting international visitors</span></h3>
+        <div class="meta"><span class="fr">Office de Tourisme d'Enghien-les-Bains</span><span class="en">Enghien-les-Bains Tourist Office</span></div>
+        <div class="fr">
+          <p>Pendant la période estivale 2024, j'ai participé à l'accueil et à l'information de visiteurs aux profils et aux nationalités variés.</p>
+          <span class="lbl">Mes actions</span>
+          <ul><li>Identifier les besoins des visiteurs.</li><li>Fournir des informations adaptées.</li><li>Présenter les activités touristiques et les événements locaux.</li><li>Orienter les visiteurs selon leurs demandes.</li></ul>
+          <p class="res">Participation à l'accueil de plus de 70 visiteurs par jour.</p>
+          <p class="skills"><b>Compétences démontrées :</b> communication interculturelle, écoute active et sens du service.</p>
+        </div>
+        <div class="en">
+          <p>During the summer of 2024, I contributed to welcoming and assisting international visitors. I provided information, answered questions and helped visitors discover local activities and events.</p>
+          <p class="res">Contributed to assisting more than 70 visitors per day.</p>
+          <p class="skills"><b>Skills demonstrated:</b> intercultural communication, active listening and customer service.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><span class="fr">Participer à des opérations commerciales</span><span class="en">Taking part in sales promotion activities</span></h3>
+        <div class="meta">iDal</div>
+        <div class="fr">
+          <p>Dans le cadre de mes missions d'animation commerciale, j'ai participé à des opérations visant à présenter des produits et à favoriser les échanges avec le public.</p>
+          <span class="lbl">Mes actions</span>
+          <ul><li>Accueillir et informer les participants.</li><li>Présenter les produits et services.</li><li>Échanger avec les visiteurs.</li><li>Recueillir des informations et des retours.</li></ul>
+          <p class="res">Participation à des animations réunissant plus de 100 personnes.</p>
+          <p class="skills"><b>Compétences démontrées :</b> communication commerciale, dynamisme et relation client.</p>
+        </div>
+        <div class="en">
+          <p>I participated in commercial activities involving customer interaction, product presentation and feedback collection.</p>
+          <p class="res">Contributed to promotional activities involving more than 100 participants.</p>
+          <p class="skills"><b>Skills demonstrated:</b> commercial communication, customer engagement and interpersonal skills.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><span class="fr">Contribuer à la visibilité d'une campagne</span><span class="en">Supporting promotional campaigns</span></h3>
+        <div class="meta">Elevate</div>
+        <div class="fr">
+          <p>J'ai participé à des opérations de distribution de supports de communication destinés à promouvoir des campagnes auprès du public.</p>
+          <span class="lbl">Mes actions</span>
+          <ul><li>Distribuer les supports de communication.</li><li>Participer à la diffusion des messages promotionnels.</li><li>Assurer une présence sur le terrain.</li></ul>
+          <p class="res">Distribution d'environ 500 à 1 000 flyers par jour, selon les opérations.</p>
+          <p class="skills"><b>Compétences démontrées :</b> autonomie, organisation et communication terrain.</p>
+        </div>
+        <div class="en">
+          <p>I participated in distributing promotional materials to increase campaign visibility.</p>
+          <p class="res">Distributed approximately 500 to 1,000 flyers per day, depending on the operation.</p>
+          <p class="skills"><b>Skills demonstrated:</b> organisation, autonomy and communication.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><span class="fr">Assurer un service client dans un environnement dynamique</span><span class="en">Delivering customer service in a fast-paced environment</span></h3>
+        <div class="meta">McDonald's</div>
+        <div class="fr">
+          <p>Dans le cadre de mon poste d'équipière polyvalente, je participe quotidiennement à la prise en charge des clients et au fonctionnement du restaurant.</p>
+          <span class="lbl">Mes actions</span>
+          <ul><li>Accueillir et prendre les commandes.</li><li>Répondre aux demandes des clients.</li><li>Participer à la préparation des produits.</li><li>Coordonner mes actions avec les autres membres de l'équipe.</li></ul>
+          <p class="res">Contribution à la prise en charge de plus de 100 clients par service.</p>
+          <p class="skills"><b>Compétences démontrées :</b> polyvalence, réactivité, gestion des priorités et travail en équipe.</p>
+        </div>
+        <div class="en">
+          <p>I contribute to daily customer service and restaurant operations.</p>
+          <p class="res">Participate in serving more than 100 customers per shift.</p>
+          <p class="skills"><b>Skills demonstrated:</b> adaptability, teamwork, responsiveness and prioritisation.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="galerie">
+  <div class="wrap">
+    <h2><span class="fr">Galerie de projets</span><span class="en">Project gallery</span></h2>
+    <p class="intro"><span class="fr">Des images pour illustrer mes réalisations : événements, supports, travaux de formation.</span><span class="en">Images that illustrate my achievements: events, materials, coursework.</span></p>
+    <ul class="gal">
+      <li><figure><div class="ph"><span class="fr">Photo à ajouter</span><span class="en">Photo to add</span></div><figcaption><b><span class="fr">Titre du projet 1</span><span class="en">Project 1 title</span></b><span class="fr">Une phrase : le lieu, la date, ton rôle.</span><span class="en">One sentence: place, date, your role.</span></figcaption></figure></li>
+      <li><figure><div class="ph"><span class="fr">Photo à ajouter</span><span class="en">Photo to add</span></div><figcaption><b><span class="fr">Titre du projet 2</span><span class="en">Project 2 title</span></b><span class="fr">Une phrase : le lieu, la date, ton rôle.</span><span class="en">One sentence: place, date, your role.</span></figcaption></figure></li>
+      <li><figure><div class="ph"><span class="fr">Photo à ajouter</span><span class="en">Photo to add</span></div><figcaption><b><span class="fr">Titre du projet 3</span><span class="en">Project 3 title</span></b><span class="fr">Une phrase : le lieu, la date, ton rôle.</span><span class="en">One sentence: place, date, your role.</span></figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="personnalite">
+  <div class="wrap">
+    <h2><span class="fr">Ma personnalité</span><span class="en">My personal profile</span></h2>
+    <div class="story" style="margin:16px 0 28px">
+      <div class="fr">
+        <p>Je me considère comme une personne curieuse, adaptable et ouverte aux autres. J'apprécie les environnements dans lesquels je peux apprendre, échanger et découvrir de nouvelles façons de travailler.</p>
+        <p>Mes différentes expériences m'ont appris à m'adapter rapidement à des équipes et à des publics variés, tout en restant attentive aux besoins des autres.</p>
+      </div>
+      <div class="en">
+        <p>I consider myself a curious, adaptable and open-minded person. I enjoy environments where I can learn, exchange ideas and discover new ways of working.</p>
+        <p>My different professional experiences have taught me how to adapt to various teams and audiences while remaining attentive to people's needs.</p>
+      </div>
+    </div>
+    <div class="cols3">
+      <article class="card">
+        <h3><span class="fr">Mes principales qualités</span><span class="en">My main qualities</span></h3>
+        <div class="fr"><ul style="margin-top:12px"><li>Curiosité.</li><li>Adaptabilité.</li><li>Persévérance.</li><li>Sens de l'écoute.</li><li>Polyvalence.</li><li>Esprit d'équipe.</li></ul></div>
+        <div class="en"><ul style="margin-top:12px"><li>Curiosity.</li><li>Adaptability.</li><li>Perseverance.</li><li>Active listening.</li><li>Versatility.</li><li>Team spirit.</li></ul></div>
+      </article>
+      <article class="card" style="grid-column:span 2">
+        <h3><span class="fr">Mes axes de progression</span><span class="en">Areas I am working on</span></h3>
+        <div class="fr"><p style="margin-top:10px">Je considère le développement professionnel comme un apprentissage continu. Je souhaite notamment :</p><ul style="margin-top:10px"><li>Perfectionner mon allemand professionnel.</li><li>Gagner en aisance dans les prises de parole.</li><li>Approfondir mes connaissances en commerce international.</li><li>Développer davantage mes compétences en gestion de projets.</li></ul></div>
+        <div class="en"><p style="margin-top:10px">I believe that professional development is a continuous learning process. I particularly aim to:</p><ul style="margin-top:10px"><li>Improve my professional German.</li><li>Gain confidence in public speaking.</li><li>Deepen my knowledge of international business.</li><li>Strengthen my project management skills.</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="projet">
+  <div class="wrap">
+    <h2><span class="fr">Mon projet professionnel</span><span class="en">My career goals</span></h2>
+    <p class="sub"><span class="fr">Construire mon avenir dans un environnement international</span><span class="en">Building my future in an international environment</span></p>
+    <div class="focus">
+      <div class="fr">
+        <p>Mon objectif est de poursuivre mon évolution professionnelle dans un environnement où les échanges internationaux, la communication et les relations commerciales occupent une place importante.</p>
+        <p>À court terme, je souhaite effectuer un stage de six mois à partir de janvier 2027 afin de mettre en pratique les connaissances acquises durant mon Master et de développer mon expérience professionnelle.</p>
+        <p>Je souhaite particulièrement découvrir les missions liées à :</p>
+        <ul><li>La relation client internationale.</li><li>La coordination commerciale.</li><li>Le développement commercial.</li><li>La gestion de projets.</li><li>Les opérations et la coordination internationales.</li></ul>
+        <p>À plus long terme, j'aimerais évoluer vers des fonctions telles que chargée de clientèle internationale, chargée de développement commercial ou coordinatrice de projets internationaux.</p>
+        <p>Je reste ouverte à différents secteurs d'activité, notamment le tourisme, les services, l'hôtellerie et le commerce international.</p>
+      </div>
+      <div class="en">
+        <p>My goal is to build a career in an environment where international exchanges, communication and business relationships play an important role.</p>
+        <p>In the short term, I am looking for a six-month internship starting in January 2027, where I can apply the knowledge acquired during my Master's degree and gain further professional experience.</p>
+        <p>I am particularly interested in:</p>
+        <ul><li>International customer relations.</li><li>Commercial coordination.</li><li>Business development.</li><li>Project management.</li><li>International operations.</li></ul>
+        <p>In the long term, I would like to develop my career towards positions such as International Customer Relations Officer, Business Development Officer or International Project Coordinator.</p>
+        <p>I remain open to different industries, particularly tourism, services, hospitality and international business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s contact" id="contact">
+  <div class="wrap">
+    <h2><span class="fr">Et si nous faisions connaissance ?</span><span class="en">Let's connect</span></h2>
+    <p class="intro" style="margin-top:8px"><span class="fr">Je suis toujours intéressée par les nouvelles opportunités, les échanges professionnels et les projets qui me permettent d'apprendre et de contribuer. N'hésitez pas à me contacter pour échanger sur mon parcours, mes compétences ou une éventuelle collaboration.</span><span class="en">I am always interested in new opportunities, professional exchanges and projects that allow me to learn and contribute. Feel free to contact me to discuss my background, skills or potential opportunities.</span></p>
+    <dl>
+      <dt><span class="fr">Nom</span><span class="en">Name</span></dt><dd>Jessica AKPAKI</dd>
+      <dt><span class="fr">Localisation</span><span class="en">Location</span></dt><dd>Le Mans, France</dd>
+      <dt>E-mail</dt><dd><span class="todo"><span class="fr">ton adresse e-mail professionnelle</span><span class="en">your professional email address</span></span></dd>
+      <dt>LinkedIn</dt><dd><span class="todo"><span class="fr">le lien vers ton profil</span><span class="en">your profile link</span></span></dd>
+    </dl>
+    <p class="closing"><span class="fr">Let's connect!</span><span class="en">Let's connect!</span></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Jessica Akpaki · <span class="fr">ePortfolio réalisé dans le cadre du Master LEA, Le Mans Université</span><span class="en">ePortfolio created for the LEA Master's, Le Mans Université</span></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('langBtn');
+  function setLang(l){
+    root.setAttribute('data-l',l); root.setAttribute('lang',l);
+    btn.textContent=l==='fr'?'EN':'FR';
+    btn.setAttribute('aria-label',l==='fr'?'Switch language to English':'Passer en français');
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var l='fr'; try{l=localStorage.getItem('lang')==='en'?'en':'fr'}catch(e){}
+  setLang(l);
+  btn.addEventListener('click',function(){setLang(root.getAttribute('data-l')==='fr'?'en':'fr')});
+
+  function b(fr,en){return '<span class="fr">'+fr+'</span><span class="en">'+en+'</span>'}
+  var jobs=[
+    {o:b('Office de Tourisme d\'Enghien-les-Bains','Enghien-les-Bains Tourist Office'),
+     t:b('Agente d\'accueil','Reception agent'),d:b('Juillet à août 2024','July to August 2024'),
+     bl:[['Accueil et information des visiteurs français et internationaux.','Welcoming and informing French and international visitors.'],
+         ['Réponse aux demandes et orientation des visiteurs.','Answering requests and guiding visitors.'],
+         ['Présentation des activités touristiques et des événements locaux.','Presenting tourist activities and local events.'],
+         ['Participation à la promotion de la destination.','Helping to promote the destination.']],
+     s:['accueil international, communication interculturelle, écoute et sens du service.','international reception, intercultural communication, listening and service orientation.']},
+    {o:'iDal',t:b('Animatrice commerciale','Sales promoter'),d:b('Décembre 2023 à décembre 2024','December 2023 to December 2024'),
+     bl:[['Animation d\'opérations commerciales.','Running commercial promotions.'],
+         ['Accueil et accompagnement du public.','Welcoming and assisting the public.'],
+         ['Présentation de produits et services.','Presenting products and services.'],
+         ['Collecte de retours et participation au suivi des opérations.','Collecting feedback and helping follow up on operations.']],
+     s:['communication commerciale, contact client, dynamisme et animation.','commercial communication, customer contact, energy and engagement.']},
+    {o:'Elevate',t:b('Distribution et communication','Distribution and communication'),d:null,
+     bl:[['Distribution de supports de communication.','Distributing communication materials.'],
+         ['Participation à des opérations de diffusion de flyers.','Taking part in flyer distribution operations.'],
+         ['Contribution à la visibilité des campagnes auprès du public.','Contributing to campaign visibility among the public.']],
+     s:['organisation, autonomie et communication terrain.','organisation, autonomy and field communication.']},
+    {o:'Yoojo',t:b('Prestations de services','Service provider'),d:b('Octobre 2024 à 2025','October 2024 to 2025'),
+     bl:[['Réalisation de prestations de ménage et de repassage.','Providing cleaning and ironing services.'],
+         ['Organisation des interventions.','Organising assignments.'],
+         ['Échanges avec les clients et prise en compte de leurs attentes.','Talking with clients and taking their expectations into account.']],
+     s:['autonomie, organisation et relation client.','autonomy, organisation and customer relations.']},
+    {o:'BVA',t:b('Agente de comptage','Counting agent'),d:b('Février 2025','February 2025'),
+     bl:[['Participation à des opérations de comptage et de collecte de données.','Taking part in counting and data collection operations.']],
+     s:['rigueur, concentration et respect des consignes.','rigour, concentration and following instructions.']},
+    {o:'Novotel Paris CDG',t:b('Employée polyvalente','Multi-skilled hotel employee'),d:b('Juillet 2025','July 2025'),
+     bl:[['Participation à l\'entretien et à la préparation des chambres.','Helping to clean and prepare rooms.'],
+         ['Réalisation des tâches liées aux chambres en départ et en recouche.','Handling check-out and stay-over rooms.'],
+         ['Respect des standards de qualité et des procédures de l\'établissement.','Following the hotel\'s quality standards and procedures.']],
+     s:['organisation, rigueur et sens du détail.','organisation, rigour and attention to detail.']},
+    {o:'Side / GP Explorer',t:b('Aide-cuisinière','Kitchen assistant'),d:b('Octobre 2025','October 2025'),
+     bl:[['Participation à la préparation des repas.','Helping prepare meals.'],
+         ['Contribution à l\'organisation du service.','Contributing to service organisation.'],
+         ['Travail en équipe dans un environnement événementiel dynamique.','Teamwork in a dynamic events environment.']],
+     s:['réactivité, travail en équipe et gestion des priorités.','responsiveness, teamwork and prioritisation.']},
+    {o:'McDonald\'s · Le Mans',t:b('Équipière polyvalente','Crew member'),d:b('Depuis novembre 2025','Since November 2025'),
+     bl:[['Accueil et service des clients.','Welcoming and serving customers.'],
+         ['Prise de commandes en caisse et au drive.','Taking orders at the counter and drive-through.'],
+         ['Participation à la préparation des produits.','Helping prepare products.'],
+         ['Coordination avec les membres de l\'équipe.','Coordinating with team members.'],
+         ['Application des procédures de qualité et d\'hygiène.','Applying quality and hygiene procedures.']],
+     s:['relation client, polyvalence, gestion du temps et travail en équipe.','customer relations, versatility, time management and teamwork.']}
+  ];
+  document.getElementById('jobs').innerHTML=jobs.map(function(j){
+    var meta=j.d?j.d:'';
+    return '<article class="card"><h3>'+j.t+'</h3><div class="meta">'+j.o+(meta?' · '+meta:'')+'</div>'+
+      '<div class="fr"><ul>'+j.bl.map(function(x){return '<li>'+x[0]+'</li>'}).join('')+'</ul><p class="skills"><b>Compétences développées :</b> '+j.s[0]+'</p></div>'+
+      '<div class="en"><ul>'+j.bl.map(function(x){return '<li>'+x[1]+'</li>'}).join('')+'</ul><p class="skills"><b>Skills developed:</b> '+j.s[1]+'</p></div></article>';
+  }).join('');
+})();
+</script>
+
+</body></html>
