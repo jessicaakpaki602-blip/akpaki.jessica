@@ -1,2 +1,0 @@
-# akpaki.jessica
-Portfolio
